@@ -1,0 +1,85 @@
+#!/bin/sh
+
+FUCK_YOU() {
+    cat << EOF
+
+IT FUCKS YOU
+
+Options:
+Anal or Doggy positions, i decide because FUCK you
+EOF
+}
+
+case "$1" in
+    "")
+        ;;
+    -h|--help)
+        FUCK_YOU
+        exit 1
+        #1 because im evil
+        ;;
+    -v|--version)
+        printf "SPECIAL VERSION FOR YOU: FUCK YOU\n" >&2
+        exit 1
+        ;;
+    *)
+	printf "WHAT THE FUCK DOES %s MEAN YOU DIPSHIT\n" "$*" >&2
+        exit 127 
+	    ;;
+esac
+
+# lets get information anyways and not show it because fuck you
+
+get_uptime() {
+    uptime | sed -E 's/.*up[[:space:]]+//; s/,[[:space:]]+[0-9]+[[:space:]]+users?.*//'
+}
+
+fs() {
+mount -p | awk '$3 !~ /^(devfs|tmpfs|procfs|fdescfs|linprocfs|linsysfs|nullfs)$/ {print $3}' | sort -u | tr '\n' ' '
+}
+
+user_name=${USER:-$(whoami)}
+host_name=$(hostname -s)
+os_name=$(uname -s)
+os_rel=$(uname -r)
+arch=$(uname -m)
+shell_name=${SHELL:-/bin/sh}
+up_time=$(get_uptime)
+
+files=$(fs)
+term=$(echo $TERM)
+
+cat <<EOF
+
+FUCK YOU ${user_name}
+-----------
+os: FUCK YOUR OPERATING SYSTEM
+shell: FUCK YOUR SHITTY SHELL
+uptime: FUCK YOUR UPTIME
+ram: SPECIAL FUCK YOU TO SAM ALTMAN
+cpu: FUCK YOUR 2 CORE CPU
+fs: NO ONE CARES ABOUT YOUR FUCKING ${files}
+
+EOF
+# exec stty sane
+# ^^ THIS IS COMMENTED BECAUSE I DONT FUCKING CARE IF YOUR SHITTY SHELL BREAKS FUCK YOU
+
+fuck_off_and_die() {
+cat << 'EOF' >&2
+Segmentation fault (core dumped) - JUST KIDDING LMAO FUCK YOU
+EOF
+exit 1
+}
+
+# YOU THOUGHT I WAS GONNA USE THAT SHIT? FUCK NO BUDDY
+# FUCK YOU
+
+trap '' INT QUIT TSTP HUP
+
+stty -echo -icanon -isig -ixon
+
+printf "WHILE IM AT IT ILL FUCKING GET YOUR SHITTY ${term} ASWELL CAUSE FUCK YOU\n"
+
+while true; do
+    read -r _ </dev/tty
+done
